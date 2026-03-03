@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>סטטיסטיקת אזעקות 🚨</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+}
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    margin: 50px auto;
+    width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+.status {
+    font-size: 24px;
+    margin-top: 20px;
+}
+.green { color: #00ff88; }
+.yellow { color: #ffd000; }
+.red { color: #ff4444; }
+</style>
+</head>
+<body>
+
+<h1>🚨 סטטיסטיקת אזעקות - כל הארץ</h1>
+
+<div class="card">
+    <p>⏰ דקות מאז האזעקה האחרונה:</p>
+    <h2 id="minutes">טוען...</h2>
+
+    <div class="status" id="recommendation"></div>
+</div>
+
+<script>
+// ⚠️ כאן אתה משנה ידנית את הזמן של האזעקה האחרונה
+let lastAlert = new Date("2026-03-03T17:30:00");
+
+function update() {
+    let now = new Date();
+    let diff = Math.floor((now - lastAlert) / 60000);
+
+    document.getElementById("minutes").innerText = diff;
+
+    let rec = document.getElementById("recommendation");
+
+    if (diff > 60) {
+        rec.innerHTML = "🟢 סיכון נמוך – יחסית בטוח להתקלח";
+        rec.className = "status green";
+    } else if (diff > 15) {
+        rec.innerHTML = "🟡 סיכון בינוני – אולי לחכות קצת";
+        rec.className = "status yellow";
+    } else {
+        rec.innerHTML = "🔴 סיכון גבוה – לא מומלץ עכשיו";
+        rec.className = "status red";
+    }
+}
+
+update();
+setInterval(update, 60000);
+</script>
+
+</body>
+</html>
